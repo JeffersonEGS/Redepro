@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Ajuda - Sistema QR Eletricistas{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 2rem auto;">
+  <h2 style="margin-bottom: 1rem;">Ajuda</h2>
+  <p>Esta seção oferece um passo a passo ilustrado para ajudá‑lo a utilizar o sistema.</p>
+  <ol style="margin-left: 1.5rem; margin-top: 1rem;">
+    <li style="margin-bottom: 0.5rem;">Use o menu superior para navegar entre as páginas principais, como lista de colaboradores e cadastro.</li>
+    <li style="margin-bottom: 0.5rem;">Na página de colaboradores, utilize o campo de pesquisa no canto superior direito para encontrar rapidamente um nome ou matrícula.</li>
+    <li style="margin-bottom: 0.5rem;">Para adicionar um novo colaborador, acesse a opção <strong>Cadastrar</strong> (disponível apenas para coordenação) e preencha todos os campos obrigatórios.</li>
+    <li style="margin-bottom: 0.5rem;">Na tela de detalhes de um colaborador você pode visualizar informações, editar (conforme suas permissões) e acessar a autorização para assinar.</li>
+    <li style="margin-bottom: 0.5rem;">A página de <strong>Autorização</strong> permite editar datas de emissão e validade (para perfis permitidos) e coletar assinaturas digitais.</li>
+  </ol>
+  <img src="{{ url_for('static', filename='help_illustration.png') }}" alt="Ilustração de ajuda" style="max-width: 100%; margin-top: 1rem; border-radius: 8px;" />
+</div>
+{% endblock %}

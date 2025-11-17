@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{# The public ficha page does not display the navigation bar because no
+   authentication is required.  We pass a falsey user into base.html
+   when rendering this template. #}
+{% block title %}Ficha de {{ eletricista.nome }}{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 700px; margin: 2rem auto;">
+  <h2 style="margin-bottom: 1rem;">Ficha de Autorização</h2>
+  <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+    <div>
+      {% if eletricista.foto %}
+      <img src="{{ url_for('uploaded_photo', filename=eletricista.foto) }}" alt="Foto" style="width: 100px; height: 100px; object-fit: cover; border-radius: 50%; border: 2px solid #e5e7eb;" />
+      {% else %}
+      <div style="width: 100px; height: 100px; background: #eef2ff; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; color: #4f46e5; border-radius: 50%; border: 2px solid #e5e7eb;">
+        {{ eletricista.nome.split()[0][0] }}
+      </div>
+      {% endif %}
+    </div>
+    <div style="flex: 1;">
+      <p><strong>Nome:</strong> {{ eletricista.nome }}</p>
+      <p><strong>Matrícula:</strong> {{ eletricista.matricula }}</p>
+      <p><strong>Tipo:</strong> {{ eletricista.tipo }}</p>
+    </div>
+  </div>
+  <h3 style="margin-top: 1rem;">Habilitação de Rede</h3>
+  {# A validade da NR‑10 fica no campo ``validadeNR10``; usar ``validade``
+     como legado quando o campo novo não estiver presente. #}
+  {% set val = eletricista.habilitacaoRede.validadeNR10 if eletricista.habilitacaoRede and eletricista.habilitacaoRede.validadeNR10 else (eletricista.habilitacaoRede.validade if eletricista.habilitacaoRede else '') %}
+  <p><strong>Validade:</strong>
+    {% if not val %}
+      <span class="badge gray">Não informado</span>
+    {% elif is_expiring_soon(val) %}
+      <span class="badge red">Vence em {{ val }}</span>
+    {% else %}
+      <span class="badge green">Válido até {{ val }}</span>
+    {% endif %}
+  </p>
+  <p><strong>Data de Emissão:</strong>
+    {% set emissao = eletricista.habilitacaoRede.dataEmissao if eletricista.habilitacaoRede else '' %}
+    {% if emissao %}
+      {{ emissao }}
+    {% else %}
+      Não informado
+    {% endif %}
+  </p>
+  <p><strong>Assinatura do Empregado:</strong> {{ eletricista.habilitacaoRede.assinaturaEmpregado if eletricista.habilitacaoRede else '' }}</p>
+  <p><strong>Assinatura do Responsável:</strong> {{ eletricista.habilitacaoRede.assinaturaResponsavel if eletricista.habilitacaoRede else '' }}</p>
+  <h3 style="margin-top: 1rem;">Certificações e Equipamentos</h3>
+  <p><strong>AVE:</strong>
+    {% if not eletricista.ave %}
+      <span class="badge gray">Não informado</span>
+    {% elif is_expiring_soon(eletricista.ave) %}
+      <span class="badge red">Vence em {{ eletricista.ave }}</span>
+    {% else %}
+      <span class="badge green">Válido até {{ eletricista.ave }}</span>
+    {% endif %}
+  </p>
+  <p><strong>Luvas Classe 0:</strong>
+    {% if not eletricista.luvasClasse0 %}
+      <span class="badge gray">Não informado</span>
+    {% elif is_expiring_soon(eletricista.luvasClasse0) %}
+      <span class="badge red">Vence em {{ eletricista.luvasClasse0 }}</span>
+    {% else %}
+      <span class="badge green">Válido até {{ eletricista.luvasClasse0 }}</span>
+    {% endif %}
+  </p>
+  <p><strong>Luvas Classe 2:</strong>
+    {% if not eletricista.luvasClasse2 %}
+      <span class="badge gray">Não informado</span>
+    {% elif is_expiring_soon(eletricista.luvasClasse2) %}
+      <span class="badge red">Vence em {{ eletricista.luvasClasse2 }}</span>
+    {% else %}
+      <span class="badge green">Válido até {{ eletricista.luvasClasse2 }}</span>
+    {% endif %}
+  </p>
+  <p style="margin-top: 1rem; font-size: 0.875rem; color: #6b7280;">Última atualização: {{ datetime.now().strftime('%d/%m/%Y') }}</p>
+</div>
+{% endblock %}

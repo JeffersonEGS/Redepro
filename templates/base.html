@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Sistema QR Eletricistas{% endblock %}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    {# Barra de navegação exibida somente quando um usuário está logado #}
+    {% if user %}
+    <div class="navbar">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" style="height: 36px;" />
+        <a href="{{ url_for('dashboard') }}">Início</a>
+        {# Oculta o item "Eletricistas" para usuários do tipo eletricista. #}
+        {% if user.type != 'eletricista' %}
+        <a href="{{ url_for('list_electricians') }}">Eletricistas</a>
+        {% endif %}
+        {% if user.type == 'coordenacao' %}
+        <a href="{{ url_for('register') }}">Cadastrar</a>
+        {% endif %}
+        <a href="{{ url_for('help_page') }}">Ajuda</a>
+      </div>
+      <div>
+        <span class="user">{{ user.nome }}</span>
+        <a href="{{ url_for('logout') }}">Sair</a>
+      </div>
+    </div>
+    {% endif %}
+    <div class="container">
+      {# Exibe mensagens flash #}
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="card">
+            {% for message in messages %}
+              <p>{{ message }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </div>
+  </body>
+</html>

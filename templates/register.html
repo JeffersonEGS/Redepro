@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Cadastrar Colaborador - Sistema QR Eletricistas{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-bottom: 1rem;">Cadastrar Novo Colaborador</h2>
+  <form method="post" enctype="multipart/form-data">
+    <div class="form-group">
+      <label for="nome">Nome Completo</label>
+      <input type="text" id="nome" name="nome" required />
+    </div>
+    <div class="form-group">
+      <label for="matricula">Matrícula</label>
+      <input type="text" id="matricula" name="matricula" required />
+    </div>
+    <div class="form-group">
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" name="senha" required />
+    </div>
+    <div class="form-group">
+      <label for="tipo">Tipo de Colaborador</label>
+      <select id="tipo" name="tipo" required>
+        <option value="eletricista">Eletricista</option>
+        <option value="supervisor">Supervisor</option>
+        <option value="tecnico">Técnico</option>
+      </select>
+    </div>
+    <fieldset style="border: 1px solid #e5e7eb; border-radius: 4px; padding: 1rem; margin-bottom: 1rem;">
+      <legend style="font-weight: 600; padding: 0 0.5rem;">Habilitação de Rede</legend>
+      <div class="form-group">
+        <label for="validade">Validade (DD/MM/AAAA)</label>
+        <input type="text" id="validade" name="validade" placeholder="DD/MM/AAAA" />
+      </div>
+      <div class="form-group">
+        <label for="dataEmissao">Data de Emissão (DD/MM/AAAA)</label>
+        <input type="text" id="dataEmissao" name="dataEmissao" placeholder="DD/MM/AAAA" />
+      </div>
+      <div class="form-group">
+        <label for="assinaturaEmpregado">Assinatura do Empregado</label>
+        <input type="text" id="assinaturaEmpregado" name="assinaturaEmpregado" />
+      </div>
+      <div class="form-group">
+        <label for="assinaturaResponsavel">Assinatura do Responsável</label>
+        <input type="text" id="assinaturaResponsavel" name="assinaturaResponsavel" />
+      </div>
+    </fieldset>
+    <div class="form-group">
+      <label for="ave">AVE (DD/MM/AAAA)</label>
+      <input type="text" id="ave" name="ave" placeholder="DD/MM/AAAA" />
+    </div>
+    <div class="form-group">
+      <label for="luvasClasse0">Luvas Classe 0 (DD/MM/AAAA)</label>
+      <input type="text" id="luvasClasse0" name="luvasClasse0" placeholder="DD/MM/AAAA" />
+    </div>
+    <div class="form-group">
+      <label for="luvasClasse2">Luvas Classe 2 (DD/MM/AAAA)</label>
+      <input type="text" id="luvasClasse2" name="luvasClasse2" placeholder="DD/MM/AAAA" />
+    </div>
+    <div class="form-group">
+      <label for="foto">Foto do Colaborador</label>
+      <input type="file" id="foto" name="foto" accept="image/*" />
+    </div>
+    <button type="submit" class="button">Cadastrar</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{#
+  Página de autorização replicada em formato textual.
+
+  Esta versão substitui a imagem estática do formulário por uma
+  composição HTML que espelha o layout da autorização de trabalho.  Os
+  campos de data de emissão e validade são editáveis conforme as
+  permissões do usuário.  Existem dois campos de validade: um para
+  NR‑10 (apresentado ao final da tabela de abrangência) e outro para
+  NR‑35 (exibido na coluna direita).  Os campos de assinatura
+  respeitam as regras de permissão: apenas o próprio eletricista pode
+  preencher a assinatura do empregado e somente a coordenação pode
+  assinar como responsável técnico.
+#}
+
+{% block title %}Autorização - {{ eletricista.nome }}{% endblock %}
+{% block content %}
+<div class="card">
+  <form method="post">
+    <!-- Cabeçalho -->
+    <div style="text-align: center; margin-bottom: 0.5rem;">
+      <div style="font-weight: bold;">GERÊNCIA REGIONAL VALE PARAÍBA OORV</div>
+      <div style="font-weight: bold;">AUTORIZAÇÃO DE TRABALHO E ACESSO</div>
+    </div>
+    <!-- Seção NR 10 -->
+    <div style="margin-bottom: 0.75rem;">
+      <div style="font-weight: bold; margin-bottom: 0.25rem;">NR 10 - Segurança em Instalações e Serviços em Eletricidade</div>
+      <div class="info-row" style="margin-bottom: 0.25rem;">
+        <strong>Nome:</strong> {{ eletricista.nome }}
+      </div>
+      <div class="info-row" style="margin-bottom: 0.25rem;">
+        <strong>Função:</strong> {{ eletricista.funcao or "" }} &nbsp;
+        <strong>Matr.:</strong> {{ eletricista.matricula }}
+      </div>
+      <div class="form-group">
+        <label for="dataEmissao">Data de emissão NR‑10 (DD/MM/AAAA)</label>
+        <input type="text" id="dataEmissao" name="dataEmissao" value="{{ hab.dataEmissao }}" placeholder="DD/MM/AAAA" {% if not can_edit_dates %}disabled{% endif %} />
+      </div>
+    </div>
+    <!-- Tabela de Abrangência -->
+    <table class="table" style="width: 100%; font-size: 0.8rem; margin-bottom: 0.5rem;">
+      <thead>
+        <tr>
+          <th rowspan="2" style="background: #fcd34d;">ABRANGÊNCIA</th>
+          <th rowspan="2">Código</th>
+          <th colspan="2" style="border-left: 1px solid #ddd;">Baixa Tensão</th>
+          <th colspan="2" style="border-left: 1px solid #ddd;">Alta Tensão</th>
+        </tr>
+        <tr>
+          <th style="border-left: 1px solid #ddd;">BTS<br/>Sem Tensão</th>
+          <th style="border-left: 1px solid #ddd;">BTC<br/>Com Tensão</th>
+          <th style="border-left: 1px solid #ddd;">ATS<br/>Sem Tensão</th>
+          <th style="border-left: 1px solid #ddd;">ATC<br/>Com Tensão</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sem Intervenção Elétrica</td>
+          <td>0</td>
+          <td style="text-align: center;">&nbsp;</td>
+          <td style="text-align: center;">X</td>
+          <td style="text-align: center;">&nbsp;</td>
+          <td style="text-align: center;">X</td>
+        </tr>
+        <tr>
+          <td>Com Intervenção Elétrica</td>
+          <td>1</td>
+          <td style="text-align: center;">X</td>
+          <td style="text-align: center;">X</td>
+          <td style="text-align: center;">&nbsp;</td>
+          <td style="text-align: center;">X</td>
+        </tr>
+        <tr>
+          <td>Responsável de Trabalho</td>
+          <td>2</td>
+          <td style="text-align: center;">X</td>
+          <td style="text-align: center;">&nbsp;</td>
+          <td style="text-align: center;">&nbsp;</td>
+          <td style="text-align: center;">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>Responsável Impedimento</td>
+          <td>3</td>
+          <td style="text-align: center;">&nbsp;</td>
+          <td style="text-align: center;">X</td>
+          <td style="text-align: center;">X</td>
+          <td style="text-align: center;">X</td>
+        </tr>
+        <tr>
+          <td>Em Zona Livre</td>
+          <td>4</td>
+          <td style="text-align: center;">X</td>
+          <td style="text-align: center;">&nbsp;</td>
+          <td style="text-align: center;">&nbsp;</td>
+          <td style="text-align: center;">&nbsp;</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size: 0.7rem; margin-bottom: 0.5rem;">Abrangências 1, 2, 3, não permitem trabalhar sozinho em intervenção elétrica.</p>
+    <!-- Validade NR-10 -->
+    <div class="form-group" style="margin-bottom: 1rem;">
+      <label for="validadeNR10">Validade NR‑10 (DD/MM/AAAA)</label>
+      <input type="text" id="validadeNR10" name="validadeNR10" value="{{ hab.validadeNR10 }}" placeholder="DD/MM/AAAA" {% if not can_edit_dates %}disabled{% endif %} />
+    </div>
+    <!-- Coluna direita: NR 11/12, NR 33 e NR 35 -->
+    <div style="border-top: 1px solid #e5e7eb; padding-top: 0.5rem; margin-top: 0.5rem;">
+      <div style="font-weight: bold; margin-bottom: 0.25rem;">NR 11/12</div>
+      <p style="margin-bottom: 0.25rem;">Autorizado a Operar: MOTOSSERRA / CESTO AÉREO / MOTOPODA</p>
+      <div style="font-weight: bold; margin-bottom: 0.25rem;">NR 33</div>
+      <table class="table" style="width: 100%; font-size: 0.8rem; margin-bottom: 0.25rem;">
+        <tr>
+          <td>Autorização a Trabalhar em Espaço Confinado</td>
+          <td style="text-align: center;">Vigia/Executante</td>
+          <td style="text-align: center;">Não</td>
+        </tr>
+        <tr>
+          <td style="border-top: none;"></td>
+          <td style="text-align: center;">Supervisor Entrada</td>
+          <td style="text-align: center;">Não</td>
+        </tr>
+      </table>
+      <!-- Linha NR-35 -->
+      <div style="font-weight: bold; margin-bottom: 0.25rem;">NR 35</div>
+      <table class="table" style="width: 100%; font-size: 0.8rem; margin-bottom: 0.25rem;">
+        <tr>
+          <td>Trabalho em Altura</td>
+          <td style="text-align: center;">Sim</td>
+        </tr>
+      </table>
+      <!-- Validade NR-35 -->
+      <div class="form-group" style="margin-bottom: 0.75rem;">
+        <label for="validadeNR35">Validade NR‑35 (DD/MM/AAAA)</label>
+        <input type="text" id="validadeNR35" name="validadeNR35" value="{{ hab.validadeNR35 }}" placeholder="DD/MM/AAAA" {% if not can_edit_dates %}disabled{% endif %} />
+      </div>
+    </div>
+    <!-- Observações -->
+    <div style="margin-top: 0.5rem; font-size: 0.8rem;">
+      <strong>OBSERVAÇÕES:</strong> As atividades englobam todos os trabalhos realizados nas instalações elétricas, tanto aqueles que não envolvem tensão como os que envolvem. Isso inclui intervenções, manobras, medições, ensaios, verificações e outras atividades relacionadas. Empregado autorizado a executar podas em rede desenergizada (linha Morta).
+    </div>
+    <p style="font-size: 0.75rem; margin-top: 0.5rem;">Só terá validade mediante o crachá de acesso e identificação funcional.</p>
+    <!-- Assinaturas -->
+    <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+      <div style="flex: 1; margin-right: 0.5rem;">
+        <div class="form-group">
+          <label for="assinaturaEmpregado"><strong>Assinatura do Empregado</strong></label>
+          <input type="text" id="assinaturaEmpregado" name="assinaturaEmpregado" value="{{ hab.assinaturaEmpregado }}" {% if not can_sign_employee %}disabled{% endif %} />
+        </div>
+      </div>
+      <div style="flex: 1; margin-left: 0.5rem;">
+        <div class="form-group">
+          <label for="assinaturaResponsavel"><strong>Assinatura do Responsável Técnico</strong></label>
+          <input type="text" id="assinaturaResponsavel" name="assinaturaResponsavel" value="{{ hab.assinaturaResponsavel }}" {% if not can_sign_responsible %}disabled{% endif %} />
+        </div>
+      </div>
+    </div>
+    <!-- Botões de ação -->
+    <div style="margin-top: 1rem;">
+      <button type="submit" class="button">Salvar</button>
+      <a href="{{ url_for('view_electrician', eletricista_id=eletricista.id) }}" class="button" style="background: #6b7280; margin-left: 0.5rem;">Voltar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

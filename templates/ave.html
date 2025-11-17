@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}AVE - {{ eletricista.nome }}{% endblock %}
+{% block content %}
+{#
+  Página de AVE (Autorização para Veículo) reproduzindo o cartão
+  fornecido pelo usuário.  O lado esquerdo apresenta as
+  informações do colaborador e campos auditáveis (número, categoria,
+  datas de emissão e validade).  O lado direito mostra um quadro de
+  autorização/exame e dados estáticos do inspetor.  Somente usuários
+  com perfil de coordenação podem alterar os campos auditáveis; para
+  os demais as informações são exibidas como texto.
+#}
+<div class="card" style="padding: 1.5rem;">
+  <h2 style="margin-top: 0; margin-bottom: 1rem;">Autorização para Veículo (AVE)</h2>
+  <form method="post">
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+      <!-- Coluna esquerda com dados e campos editáveis -->
+      <div style="flex: 1 1 280px; min-width: 260px;">
+        <p><strong>Nº AVE:</strong>
+          {% if can_edit_ave %}
+            <input type="text" name="aveNumero" value="{{ eletricista.aveNumero or '' }}" style="width: 100%; padding: 0.25rem; border: 1px solid #d1d5db; border-radius: 4px;" />
+          {% else %}
+            {{ eletricista.aveNumero or '' }}
+          {% endif %}
+        </p>
+        <p><strong>Empregado:</strong> {{ eletricista.nome }}</p>
+        <p><strong>Órgão de Lotação:</strong> OORV</p>
+        <p><strong>Matrícula:</strong> {{ eletricista.matricula }}</p>
+        <p><strong>Reg Orgão Trânsito:</strong> 05969911050</p>
+        <p><strong>Categoria:</strong>
+          {% if can_edit_ave %}
+            <input type="text" name="aveCategoria" value="{{ eletricista.aveCategoria or '' }}" style="width: 100%; padding: 0.25rem; border: 1px solid #d1d5db; border-radius: 4px;" />
+          {% else %}
+            {{ eletricista.aveCategoria or '' }}
+          {% endif %}
+        </p>
+        <p><strong>Data de Emissão:</strong>
+          {% if can_edit_ave %}
+            <input type="text" name="aveEmissao" value="{{ eletricista.aveEmissao or '' }}" placeholder="DD/MM/AAAA" style="width: 100%; padding: 0.25rem; border: 1px solid #d1d5db; border-radius: 4px;" />
+          {% else %}
+            {{ eletricista.aveEmissao or '' }}
+          {% endif %}
+        </p>
+        <p><strong>Data de Validade:</strong>
+          {% if can_edit_ave %}
+            <input type="text" name="aveValidade" value="{{ eletricista.aveValidade or '' }}" placeholder="DD/MM/AAAA" style="width: 100%; padding: 0.25rem; border: 1px solid #d1d5db; border-radius: 4px;" />
+          {% else %}
+            {{ eletricista.aveValidade or '' }}
+          {% endif %}
+        </p>
+        <p><strong>Observações:</strong><br />
+          Evite acidente – Respeite o CTB<br />
+          Treinamento OK<br />
+          Inspetores de ACID: 999839921 / 22114643
+        </p>
+      </div>
+      <!-- Coluna direita com tabela de autorização e dados do inspetor -->
+      <div style="flex: 1 1 280px; min-width: 260px;">
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 1rem;">
+          <thead>
+            <tr>
+              <th style="border: 1px solid #d1d5db; padding: 0.5rem; text-align: left;">Autorizado</th>
+              <th style="border: 1px solid #d1d5db; padding: 0.5rem; text-align: left;">Data Exame</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="border: 1px solid #d1d5db; padding: 0.5rem; height: 1.5rem;"></td>
+              <td style="border: 1px solid #d1d5db; padding: 0.5rem;"></td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #d1d5db; padding: 0.5rem; height: 1.5rem;"></td>
+              <td style="border: 1px solid #d1d5db; padding: 0.5rem;"></td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #d1d5db; padding: 0.5rem; height: 1.5rem;"></td>
+              <td style="border: 1px solid #d1d5db; padding: 0.5rem;"></td>
+            </tr>
+          </tbody>
+        </table>
+        <p><strong>Equipamento</strong></p>
+        <p style="margin-top: 2rem;"><strong>Ass. Inspetor:</strong><br />
+          (21)2211‑7666 / (21)99969‑6212<br />
+          (21)2211‑7810 / (21)99963‑9921
+        </p>
+      </div>
+    </div>
+    <div style="margin-top: 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+      {% if can_edit_ave %}
+        <button type="submit" class="button" style="background: #10b981;">Salvar</button>
+      {% endif %}
+      <a href="{{ url_for('view_electrician', eletricista_id=eletricista.id) }}" class="button" style="background: #6b7280;">Voltar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,513 @@
+/*
+ * Estilos básicos para o sistema de gerenciamento de QR Code de eletricistas.
+ *
+ * Esta folha de estilos define algumas classes utilitárias para layout,
+ * tipografia e componentes como cartões, tabelas e medalhas.  A
+ * paleta de cores agora utiliza tons de verde (teal) de acordo com
+ * as solicitações do projeto.  Sinta‑se à vontade para customizar
+ * estes estilos ou adicionar suas próprias classes conforme a sua
+ * identidade visual.
+ */
+
+/*
+ * Redefinir variáveis de cor para a paleta solicitada
+ *
+ * A cor principal ``--primary-color`` corresponde a rgba(0,154,144,1) (#009a90).
+ * Uma versão mais escura ``--primary-dark`` é usada em estados hover.
+ */
+:root {
+  --primary-color: #009a90;
+  --primary-dark: #007a72;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  /* Utiliza a imagem de fundo gerada para dar um aspecto moderno */
+  background-image: url('background.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  /* Cor de texto base */
+  color: #1f2937;
+}
+
+.navbar {
+  background: var(--primary-color);
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.navbar a {
+  color: #ffffff;
+  margin-right: 1rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.navbar a:last-child {
+  margin-right: 0;
+}
+
+.navbar .user {
+  font-weight: bold;
+}
+
+.container {
+  max-width: 960px;
+  width: calc(100% - 2rem);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 640px) {
+  .container {
+    width: calc(100% - 1rem);
+    padding: 0.5rem;
+  }
+  .navbar {
+    flex-wrap: wrap;
+    padding: 0.5rem 1rem;
+  }
+  .navbar a {
+    margin-right: 0.5rem;
+  }
+  .table {
+    font-size: 0.75rem;
+  }
+  .table th,
+  .table td {
+    padding: 0.25rem;
+  }
+  .button {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.75rem;
+  }
+}
+
+/* Perfil do colaborador - estilo inspirado no layout móvel fornecido */
+.profile-card {
+  position: relative;
+  border-radius: 0;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.profile-header {
+  background: var(--primary-color);
+  color: #ffffff;
+  padding: 1.5rem 1rem 2.5rem;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.profile-header a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.25rem;
+  margin-right: 0.5rem;
+}
+
+.profile-photo {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 40px);
+  transform: translateX(-50%);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.profile-body {
+  background: #ffffff;
+  border-radius: 20px;
+  margin-top: 60px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.profile-name {
+  font-weight: bold;
+  font-size: 1.25rem;
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: 0.25rem;
+}
+
+.profile-sub {
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.profile-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.profile-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 0.875rem;
+  position: relative;
+}
+
+/* Ícones usados nos itens de perfil.  Os ícones são carregados a
+   partir da biblioteca Font Awesome e são alinhados e dimensionados
+   consistentemente. */
+.profile-item-icon {
+  margin-right: 0.75rem;
+  color: var(--primary-color);
+  font-size: 1rem;
+  width: 1.25rem;
+  text-align: center;
+}
+
+/* Rótulo de cada item de perfil (por exemplo, "Matrícula").  É
+   separado do valor para permitir alinhamento adequado. */
+.profile-item-label {
+  font-weight: 600;
+  flex: none;
+}
+
+.profile-item:last-child {
+  border-bottom: none;
+}
+
+/* Adiciona uma seta indicativa no final de cada item de perfil,
+   semelhante ao modelo fornecido.  A seta é puramente visual e não
+   adiciona texto funcional. */
+.profile-item::after {
+  content: '\276F';
+  color: var(--primary-color);
+  font-size: 1rem;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.profile-item-value {
+  flex: 1;
+  margin-left: 0.5rem;
+  color: #374151;
+  /* Reserva espaço para a seta indicativa adicionada via pseudo-elemento */
+  margin-right: 1rem;
+}
+
+/* ==================== Novo layout inspirado no mockup fornecido ==================== */
+
+/* Contêiner principal do perfil com bolhas decorativas */
+.profile-container {
+  position: relative;
+  width: 100%;
+}
+
+/* Bolhas coloridas no canto superior esquerdo */
+.decorative-bubbles {
+  position: absolute;
+  top: -40px;
+  left: -20px;
+  display: flex;
+  gap: 0.5rem;
+}
+.bubble {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.9rem;
+}
+.bubble.green { background: #00b894; }
+.bubble.yellow { background: #f1c40f; }
+.bubble.blue { background: #0984e3; }
+.bubble.red { background: #e74c3c; }
+
+/* Cabeçalho roxo (ou usa a cor principal) com título e ícones de navegação */
+.profile-panel-header {
+  position: relative;
+  padding: 1rem 1.25rem 2rem;
+  color: #ffffff;
+  /* Substitui o gradiente roxo por uma combinação de verdes que
+     harmoniza com a paleta principal.  O primeiro tom usa a
+     cor principal; o segundo é um tom mais escuro para criar
+     profundidade. */
+  background: linear-gradient(135deg, var(--primary-color), #006b62);
+  border-bottom-left-radius: 36px;
+  border-bottom-right-radius: 36px;
+}
+.profile-panel-header .header-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 0;
+  text-align: center;
+}
+.profile-panel-header .back-button,
+.profile-panel-header .close-button {
+  position: absolute;
+  top: 1rem;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: #ffffff;
+}
+.profile-panel-header .back-button { left: 1rem; }
+.profile-panel-header .close-button { right: 1rem; }
+
+/* Foto grande do colaborador que se sobrepõe ao cabeçalho e à área branca */
+.profile-photo-large {
+  position: absolute;
+  top: 3.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #ffffff;
+}
+.profile-photo-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Pequeno botão de edição sobre a foto */
+.profile-photo-large .edit-badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  /* Mudamos a cor do ícone de edição para um tom escuro de verde
+     para combinar com a paleta principal. */
+  color: #006b62;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Foto centralizada no corpo do painel, utilizada quando o
+   colaborador está visualizando o próprio perfil.  Esta classe
+   remove o posicionamento absoluto e centraliza a imagem dentro do
+   painel. */
+.profile-photo-centered {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #ffffff;
+  margin: 0 auto;
+  position: relative;
+  background: #f3f4f6;
+}
+.profile-photo-centered img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.profile-photo-centered .edit-badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  /* Mudamos a cor do ícone de edição para um tom escuro de verde
+     para combinar com a paleta principal. */
+  color: #006b62;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Painel inferior branco onde ficam as informações */
+.profile-panel-body {
+  background: #ffffff;
+  border-radius: 36px;
+  margin-top: -2rem;
+  padding: 4.5rem 1.5rem 1.5rem;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+}
+.profile-panel-body .name-large {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+.profile-panel-body .type {
+  text-align: center;
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+/* Lista estilizada para o novo layout */
+.profile-panel-body .profile-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.profile-panel-body .profile-item {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 0.95rem;
+  position: relative;
+}
+.profile-panel-body .profile-item:last-child {
+  border-bottom: none;
+}
+.profile-panel-body .profile-item-icon {
+  margin-right: 0.75rem;
+  font-size: 1.2rem;
+  width: 1.5rem;
+  text-align: center;
+}
+.profile-panel-body .profile-item-label {
+  flex: none;
+  font-weight: 500;
+  color: #374151;
+}
+.profile-panel-body .profile-item-value {
+  flex: 1;
+  margin-left: auto;
+  color: #6b7280;
+  margin-right: 1.5rem;
+}
+.profile-panel-body .profile-item::after {
+  /* Remove a seta pseudo-elemento padrão; as setas serão
+     adicionadas via HTML para permitir clicar e editar. */
+  content: none;
+}
+
+
+.card h1,
+.card h2,
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.button {
+  display: inline-block;
+  background: var(--primary-color);
+  color: #ffffff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.button:hover {
+  background: var(--primary-dark);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+.table th,
+.table td {
+  border: 1px solid #e5e7eb;
+  padding: 0.5rem;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.table th {
+  /* Cabeçalho das tabelas com leve tom da cor principal */
+  background: rgba(0, 154, 144, 0.1);
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.badge.green {
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.badge.red {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.badge.gray {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.photo-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #e5e7eb;
+}

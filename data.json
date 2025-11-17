@@ -1,0 +1,25 @@
+[
+  {
+    "id": "1763418004834",
+    "nome": "Jefferson",
+    "matricula": "4009661",
+    "senha": "123",
+    "tipo": "eletricista",
+    "habilitacaoRede": {
+      "validadeNR10": "11/02/2026",
+      "validade": "11/02/2026",
+      "dataEmissao": "11/02/2026",
+      "assinaturaEmpregado": "",
+      "assinaturaResponsavel": ""
+    },
+    "ave": "11/02/2026",
+    "aveNumero": "",
+    "aveCategoria": "",
+    "aveEmissao": "",
+    "aveValidade": "",
+    "luvasClasse0": "11/02/2026",
+    "luvasClasse2": "11/02/2026",
+    "foto": "",
+    "qr_code": ""
+  }
+]

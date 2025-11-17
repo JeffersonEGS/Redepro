@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Editar - {{ eletricista.nome }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-bottom: 1rem;">Editar Colaborador</h2>
+  <form method="post" enctype="multipart/form-data">
+    <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+      <div>
+        {% if eletricista.foto %}
+        <img src="{{ url_for('uploaded_photo', filename=eletricista.foto) }}" alt="Foto" style="width: 100px; height: 100px; object-fit: cover; border-radius: 50%; border: 2px solid #e5e7eb;" />
+        {% else %}
+        <div style="width: 100px; height: 100px; background: #eef2ff; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; color: #4f46e5; border-radius: 50%; border: 2px solid #e5e7eb;">
+          {{ eletricista.nome.split()[0][0] }}
+        </div>
+        {% endif %}
+      </div>
+      <div style="flex: 1;">
+        {% if permissions.can_edit_self %}
+        <div class="form-group">
+          <label for="foto">Alterar Foto</label>
+          <input type="file" id="foto" name="foto" accept="image/*" />
+        </div>
+        {% endif %}
+        {% if permissions.can_manage %}
+        <div class="form-group">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" value="{{ eletricista.nome }}" />
+        </div>
+        <div class="form-group">
+          <label for="matricula">Matrícula</label>
+          <input type="text" id="matricula" name="matricula" value="{{ eletricista.matricula }}" />
+        </div>
+        <div class="form-group">
+          <label for="tipo">Tipo de Colaborador</label>
+          <select id="tipo" name="tipo">
+            <option value="eletricista" {% if eletricista.tipo == 'eletricista' %}selected{% endif %}>Eletricista</option>
+            <option value="supervisor" {% if eletricista.tipo == 'supervisor' %}selected{% endif %}>Supervisor</option>
+            <option value="tecnico" {% if eletricista.tipo == 'tecnico' %}selected{% endif %}>Técnico</option>
+          </select>
+        </div>
+        {% else %}
+        <p><strong>Nome:</strong> {{ eletricista.nome }}</p>
+        <p><strong>Matrícula:</strong> {{ eletricista.matricula }}</p>
+        <p><strong>Tipo:</strong> {{ eletricista.tipo }}</p>
+        {% endif %}
+      </div>
+    </div>
+    {# Campos para alteração de senha quando o próprio colaborador está editando #}
+    {% if permissions.can_edit_self %}
+    <fieldset style="border: 1px solid #e5e7eb; border-radius: 4px; padding: 1rem; margin-bottom: 1rem;">
+      <legend style="font-weight: 600; padding: 0 0.5rem;">Alterar Senha</legend>
+      <div class="form-group">
+        <label for="currentPassword">Senha Atual</label>
+        <input type="password" id="currentPassword" name="currentPassword" />
+      </div>
+      <div class="form-group">
+        <label for="newPassword">Nova Senha</label>
+        <input type="password" id="newPassword" name="newPassword" />
+      </div>
+      <div class="form-group">
+        <label for="confirmPassword">Confirmar Nova Senha</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" />
+      </div>
+    </fieldset>
+    {% endif %}
+    {# Seção de habilitação #}
+    {% set hab = eletricista.habilitacaoRede %}
+    <fieldset style="border: 1px solid #e5e7eb; border-radius: 4px; padding: 1rem; margin-bottom: 1rem;">
+      <legend style="font-weight: 600; padding: 0 0.5rem;">Habilitação de Rede</legend>
+      <div class="form-group">
+        <label for="validade">Validade (DD/MM/AAAA)</label>
+        <input type="text" id="validade" name="validade" value="{{ hab.validade if hab else '' }}" placeholder="DD/MM/AAAA" {% if not permissions.can_edit_dates and not permissions.can_manage %}disabled{% endif %} />
+      </div>
+      <div class="form-group">
+        <label for="dataEmissao">Data de Emissão (DD/MM/AAAA)</label>
+        <input type="text" id="dataEmissao" name="dataEmissao" value="{{ hab.dataEmissao if hab else '' }}" placeholder="DD/MM/AAAA" {% if not permissions.can_edit_dates and not permissions.can_manage %}disabled{% endif %} />
+      </div>
+      <div class="form-group">
+        <label for="assinaturaEmpregado">Assinatura do Empregado</label>
+        <input type="text" id="assinaturaEmpregado" name="assinaturaEmpregado" value="{{ hab.assinaturaEmpregado if hab else '' }}" {% if not permissions.can_edit_self and not permissions.can_manage %}disabled{% endif %} />
+      </div>
+      <div class="form-group">
+        <label for="assinaturaResponsavel">Assinatura do Responsável</label>
+        <input type="text" id="assinaturaResponsavel" name="assinaturaResponsavel" value="{{ hab.assinaturaResponsavel if hab else '' }}" {% if not permissions.can_edit_dates and not permissions.can_manage %}disabled{% endif %} />
+      </div>
+    </fieldset>
+    {# Outros campos de data #}
+    <div class="form-group">
+      <label for="ave">AVE (DD/MM/AAAA)</label>
+      <input type="text" id="ave" name="ave" value="{{ eletricista.ave }}" placeholder="DD/MM/AAAA" {% if not permissions.can_edit_dates and not permissions.can_manage %}disabled{% endif %} />
+    </div>
+    <div class="form-group">
+      <label for="luvasClasse0">Luvas Classe 0 (DD/MM/AAAA)</label>
+      <input type="text" id="luvasClasse0" name="luvasClasse0" value="{{ eletricista.luvasClasse0 }}" placeholder="DD/MM/AAAA" {% if not permissions.can_edit_dates and not permissions.can_manage %}disabled{% endif %} />
+    </div>
+    <div class="form-group">
+      <label for="luvasClasse2">Luvas Classe 2 (DD/MM/AAAA)</label>
+      <input type="text" id="luvasClasse2" name="luvasClasse2" value="{{ eletricista.luvasClasse2 }}" placeholder="DD/MM/AAAA" {% if not permissions.can_edit_dates and not permissions.can_manage %}disabled{% endif %} />
+    </div>
+    <button type="submit" class="button">Salvar Alterações</button>
+    <a href="{{ url_for('view_electrician', eletricista_id=eletricista.id) }}" class="button" style="background: #6b7280; margin-left: 0.5rem;">Cancelar</a>
+
+    {% if permissions.can_manage %}
+    <!-- Botão de exclusão -->
+    <form method="post" action="{{ url_for('delete_electrician', eletricista_id=eletricista.id) }}" style="display: inline-block; margin-left: 0.5rem;" onsubmit="return confirm('Tem certeza de que deseja excluir este colaborador?');">
+      <button type="submit" class="button" style="background: #dc2626;">Excluir</button>
+    </form>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}

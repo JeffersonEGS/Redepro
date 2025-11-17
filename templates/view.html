@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% block title %}Detalhes - {{ eletricista.nome }}{% endblock %}
+{% block content %}
+{#
+  Vista de detalhes de um colaborador seguindo de forma mais fiel
+  o layout do mockup fornecido.  O cabeçalho colorido inclui um
+  botão de volta e um botão de fechar, o nome e função são
+  centralizados, e os dados são apresentados em uma lista com ícones
+  semelhantes aos do mockup.  Bolhas coloridas decorativas são
+  exibidas no canto superior esquerdo.  Os botões de ação são
+  preservados na base do painel.
+#}
+<div class="profile-container">
+  <div class="decorative-bubbles">
+    <div class="bubble green">😐</div>
+    <div class="bubble yellow">😊</div>
+    <div class="bubble blue">🤓</div>
+    <div class="bubble red">🙂</div>
+  </div>
+  <div class="profile-panel-header">
+    <div class="back-button"><a href="{{ url_for('list_electricians') }}" style="color: inherit; text-decoration: none;">&larr;</a></div>
+    <h2 class="header-title">Meu perfil</h2>
+    <div class="close-button"><a href="{{ url_for('list_electricians') }}" style="color: inherit; text-decoration: none;">&times;</a></div>
+  </div>
+  <div class="profile-panel-body">
+    <div class="profile-photo-centered">
+      {% if eletricista.foto %}
+        <img src="{{ url_for('uploaded_photo', filename=eletricista.foto) }}" alt="Foto" />
+      {% else %}
+        <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; color: #651468; background: #f3f4f6;">
+          {{ eletricista.nome.split()[0][0] }}
+        </div>
+      {% endif %}
+      <div class="edit-badge">✏️</div>
+    </div>
+    <div class="name-large" style="margin-top: 1rem;">{{ eletricista.nome }}</div>
+    <div class="type">{{ eletricista.tipo }}</div>
+    <ul class="profile-list">
+    {% set can_edit = permissions.can_manage or permissions.can_edit_dates or permissions.can_edit_self %}
+      <li class="profile-item" style="position: relative;">
+        <span class="profile-item-icon">🆔</span>
+        <span class="profile-item-label">Matrícula</span>
+        <span class="profile-item-value">{{ eletricista.matricula }}</span>
+        {% if can_edit %}
+        <a href="{{ url_for('edit_electrician', eletricista_id=eletricista.id) }}" class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem; text-decoration: none;">›</a>
+        {% else %}
+        <span class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem;">›</span>
+        {% endif %}
+      </li>
+      <li class="profile-item" style="position: relative;">
+        <span class="profile-item-icon">🔳</span>
+        <span class="profile-item-label">QR Code</span>
+        <span class="profile-item-value">
+          {% if eletricista.qr_code %}
+            <a href="{{ url_for('download_qr', eletricista_id=eletricista.id) }}" style="color: #006b62; text-decoration: underline;">Baixar</a>
+          {% else %}
+            <span class="badge gray">Não gerado</span>
+          {% endif %}
+        </span>
+        {% if can_edit %}
+        <a href="{{ url_for('edit_electrician', eletricista_id=eletricista.id) }}" class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem; text-decoration: none;">›</a>
+        {% else %}
+        <span class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem;">›</span>
+        {% endif %}
+      </li>
+      <li class="profile-item" style="position: relative;">
+        <span class="profile-item-icon">📅</span>
+        <span class="profile-item-label">Data de Emissão</span>
+        <span class="profile-item-value">
+          {% set emissao = eletricista.habilitacaoRede.dataEmissao if eletricista.habilitacaoRede else '' %}
+          {% if emissao %}
+            {{ emissao }}
+          {% else %}
+            <span class="badge gray">Não informado</span>
+          {% endif %}
+        </span>
+        {% if can_edit %}
+        <a href="{{ url_for('edit_electrician', eletricista_id=eletricista.id) }}" class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem; text-decoration: none;">›</a>
+        {% else %}
+        <span class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem;">›</span>
+        {% endif %}
+      </li>
+      <li class="profile-item" style="position: relative;">
+        <span class="profile-item-icon">📆</span>
+        <span class="profile-item-label">Validade NR‑10</span>
+        <span class="profile-item-value">
+          {% set val = eletricista.habilitacaoRede.validadeNR10 if eletricista.habilitacaoRede and eletricista.habilitacaoRede.validadeNR10 else (eletricista.habilitacaoRede.validade if eletricista.habilitacaoRede else '') %}
+            {% if not val %}
+            <span class="badge gray">Não informado</span>
+          {% elif is_expiring_soon(val) %}
+            <span class="badge red">Vence em {{ val }}</span>
+          {% else %}
+            <span class="badge green">Válido até {{ val }}</span>
+            {% endif %}
+        </span>
+        {% if can_edit %}
+        <a href="{{ url_for('edit_electrician', eletricista_id=eletricista.id) }}" class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem; text-decoration: none;">›</a>
+        {% else %}
+        <span class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem;">›</span>
+        {% endif %}
+      </li>
+      <li class="profile-item" style="position: relative;">
+        <span class="profile-item-icon">⛑️</span>
+        <span class="profile-item-label">Validade NR‑35</span>
+        <span class="profile-item-value">
+          {% set val35 = eletricista.habilitacaoRede.validadeNR35 if eletricista.habilitacaoRede and eletricista.habilitacaoRede.validadeNR35 else '' %}
+            {% if not val35 %}
+            <span class="badge gray">Não informado</span>
+          {% elif is_expiring_soon(val35) %}
+            <span class="badge red">Vence em {{ val35 }}</span>
+          {% else %}
+            <span class="badge green">Válido até {{ val35 }}</span>
+            {% endif %}
+        </span>
+        {% if can_edit %}
+        <a href="{{ url_for('edit_electrician', eletricista_id=eletricista.id) }}" class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem; text-decoration: none;">›</a>
+        {% else %}
+        <span class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem;">›</span>
+        {% endif %}
+      </li>
+      <li class="profile-item" style="position: relative;">
+        <span class="profile-item-icon">⚡</span>
+        <span class="profile-item-label">AVE</span>
+        <span class="profile-item-value">
+          {% if not eletricista.ave %}
+            <span class="badge gray">Não informado</span>
+          {% elif is_expiring_soon(eletricista.ave) %}
+            <span class="badge red">Vence em {{ eletricista.ave }}</span>
+          {% else %}
+            <span class="badge green">Válido até {{ eletricista.ave }}</span>
+          {% endif %}
+        </span>
+        {# A seta do item AVE direciona para a página dedicada de AVE #}
+        <a href="{{ url_for('ave_page', eletricista_id=eletricista.id) }}" class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem; text-decoration: none;">›</a>
+      </li>
+      <li class="profile-item" style="position: relative;">
+        <span class="profile-item-icon">🧤</span>
+        <span class="profile-item-label">Luvas Classe 0</span>
+        <span class="profile-item-value">
+            {% if not eletricista.luvasClasse0 %}
+            <span class="badge gray">Não informado</span>
+          {% elif is_expiring_soon(eletricista.luvasClasse0) %}
+            <span class="badge red">Vence em {{ eletricista.luvasClasse0 }}</span>
+          {% else %}
+            <span class="badge green">Válido até {{ eletricista.luvasClasse0 }}</span>
+            {% endif %}
+        </span>
+        {% if can_edit %}
+        <a href="{{ url_for('edit_electrician', eletricista_id=eletricista.id) }}" class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem; text-decoration: none;">›</a>
+        {% else %}
+        <span class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem;">›</span>
+        {% endif %}
+      </li>
+      <li class="profile-item" style="position: relative;">
+        <span class="profile-item-icon">🧤</span>
+        <span class="profile-item-label">Luvas Classe 2</span>
+        <span class="profile-item-value">
+            {% if not eletricista.luvasClasse2 %}
+            <span class="badge gray">Não informado</span>
+          {% elif is_expiring_soon(eletricista.luvasClasse2) %}
+            <span class="badge red">Vence em {{ eletricista.luvasClasse2 }}</span>
+          {% else %}
+            <span class="badge green">Válido até {{ eletricista.luvasClasse2 }}</span>
+            {% endif %}
+        </span>
+        {% if can_edit %}
+        <a href="{{ url_for('edit_electrician', eletricista_id=eletricista.id) }}" class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem; text-decoration: none;">›</a>
+        {% else %}
+        <span class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem;">›</span>
+        {% endif %}
+      </li>
+      <li class="profile-item" style="position: relative;">
+        <span class="profile-item-icon">✍️</span>
+        <span class="profile-item-label">Ass. Empregado</span>
+        <span class="profile-item-value">{{ eletricista.habilitacaoRede.assinaturaEmpregado if eletricista.habilitacaoRede else '' }}</span>
+        {% if can_edit %}
+        <a href="{{ url_for('edit_electrician', eletricista_id=eletricista.id) }}" class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem; text-decoration: none;">›</a>
+        {% else %}
+        <span class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem;">›</span>
+        {% endif %}
+      </li>
+      <li class="profile-item" style="position: relative;">
+        <span class="profile-item-icon">👔</span>
+        <span class="profile-item-label">Ass. Responsável</span>
+        <span class="profile-item-value">{{ eletricista.habilitacaoRede.assinaturaResponsavel if eletricista.habilitacaoRede else '' }}</span>
+        {% if can_edit %}
+        <a href="{{ url_for('edit_electrician', eletricista_id=eletricista.id) }}" class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem; text-decoration: none;">›</a>
+        {% else %}
+        <span class="profile-item-arrow" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #006b62; font-size: 1rem;">›</span>
+        {% endif %}
+      </li>
+    </ul>
+    <div style="text-align: center; margin-top: 2rem;">
+      {% if permissions.can_manage or permissions.can_edit_dates or permissions.can_edit_self %}
+        <a href="{{ url_for('edit_electrician', eletricista_id=eletricista.id) }}" class="button" style="margin-right: 0.5rem;">Editar</a>
+      {% endif %}
+      <a href="{{ url_for('authorization', eletricista_id=eletricista.id) }}" class="button" style="margin-right: 0.5rem; background: #f59e0b;">Autorização</a>
+      <a href="{{ url_for('list_electricians') }}" class="button" style="background: #6b7280;">Voltar</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
